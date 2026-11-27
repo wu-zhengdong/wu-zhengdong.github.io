@@ -2,10 +2,10 @@
 layout: page
 title: projects
 permalink: /projects/
-description: "Organized by the research cycle: sense, model, evaluate, validate."
+description: "Core evidence-based digital health loop — plus exploratory AI modalities and evaluation."
 nav: true
 nav_order: 3
-display_categories: [digital phenotyping, ai modeling, agent evaluation, clinical trials]
+display_categories: [digital phenotyping, evidence-based interventions, exploratory ai and evaluation]
 horizontal: true
 ---
 

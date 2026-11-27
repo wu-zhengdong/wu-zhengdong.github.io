@@ -2,7 +2,7 @@
 layout: page
 permalink: /publications/
 title: publications
-description: "Selected publications. * denotes co-first authorship."
+description: "Selected publications. * denotes equal contributions."
 nav: true
 nav_order: 2
 ---

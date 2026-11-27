@@ -1,16 +1,16 @@
 ---
 layout: page
 title: Evaluating LLMs and AI agents for health
-description: Benchmarks and evidence synthesis on how well language models and AI agents perform in health
-importance: 1
-category: agent evaluation
+description: Benchmarks, psychiatric-reasoning alignment, and safety synthesis before AI modalities enter clinical trials
+importance: 3
+category: exploratory ai and evaluation
 related_publications: true
 ---
 
-**HKU D²4H & CUHK Department of Psychiatry**
+**CUHK Department of Psychiatry & HKU D²4H** · Exploratory track: audit
 
-Before an AI agent reaches patients or the public, we need to know where it is accurate, where it fails, and how strong the evidence is.
+Before exploratory AI modalities reach patients or enter clinical trials, we audit their factual accuracy, clinical reasoning fidelity, and safety boundaries.
 
-- **Vaccine knowledge.** A benchmark of large language models on multilingual vaccine knowledge {% cite chen2026llmvaccine %}.
-- **Mental health agents.** A systematic review and meta-analysis of AI agents for mental health assessment, triage, and psychotherapy support {% cite zhu2026agentsreview %}.
-- **Psychiatric reasoning.** An evidence-guided reinforcement learning method that improves psychiatric reasoning in small language models {% cite lin2026psychrl %}.
+- **Mental health agents.** A systematic review and meta-analysis auditing AI agents for mental health assessment, triage, and psychotherapy support across six clinical and technical dimensions {% cite zhu2026agentsreview %}.
+- **Psychiatric reasoning.** `ClinMPO`, an evidence-guided reinforcement learning method aligned with psychiatrist-defined clinical thinking strategies in small language models {% cite lin2026psychrl %}.
+- **Vaccine knowledge.** `VaxEval`, a benchmark of large language models across English, Spanish, and Chinese vaccine knowledge {% cite chen2026llmvaccine %}.

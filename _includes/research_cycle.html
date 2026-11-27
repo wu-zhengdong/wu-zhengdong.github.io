@@ -1,11 +1,36 @@
 <style>
+  .research-framework {
+    margin: 1.5rem 0 1.75rem;
+  }
+  .rf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.5rem;
+  }
+  .rf-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--global-theme-color);
+  }
+  .rf-label-muted {
+    color: var(--global-text-color-light);
+  }
+  .rf-note {
+    font-size: 0.8rem;
+    color: var(--global-theme-color);
+  }
   .research-cycle {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 0.75rem;
-    margin: 1.5rem 0 0.5rem;
   }
-  .research-cycle .stage {
+  .research-cycle .stage,
+  .frontier-grid .frontier-stage {
     position: relative;
     display: block;
     border: 1px solid var(--global-divider-color);
@@ -23,12 +48,14 @@
     font-size: 1.05rem;
     color: var(--global-theme-color);
   }
-  .research-cycle .what {
-    font-size: 0.85rem;
-    line-height: 1.35;
-    margin-top: 0.2rem;
+  .research-cycle .what,
+  .frontier-grid .what {
+    font-size: 0.84rem;
+    line-height: 1.38;
+    margin-top: 0.22rem;
   }
-  .research-cycle .stage:not(:last-child)::after {
+  .research-cycle .stage:not(:last-child)::after,
+  .frontier-grid .frontier-stage:not(:last-child)::after {
     content: "→";
     position: absolute;
     right: -0.68rem;
@@ -38,40 +65,90 @@
   }
   .research-cycle-return {
     text-align: center;
-    font-size: 0.85rem;
+    font-size: 0.83rem;
     color: var(--global-text-color-light);
-    margin-bottom: 1.5rem;
+    margin: 0.55rem 0 0.85rem;
+  }
+  .frontier-track {
+    border: 1px dashed var(--global-divider-color);
+    border-color: color-mix(in srgb, var(--global-text-color-light) 42%, transparent);
+    border-radius: 10px;
+    padding: 0.75rem 0.85rem 0.85rem;
+    background: var(--global-bg-color);
+  }
+  .frontier-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  .frontier-grid .verb {
+    font-weight: 600;
+    font-size: 0.96rem;
+    color: var(--global-text-color);
   }
   @media (max-width: 576px) {
     .research-cycle {
       grid-template-columns: repeat(2, 1fr);
     }
-    .research-cycle .stage::after {
+    .frontier-grid {
+      grid-template-columns: 1fr;
+    }
+    .research-cycle .stage::after,
+    .frontier-grid .frontier-stage::after {
       display: none;
     }
   }
 </style>
 
-<div class="research-cycle">
-  <div class="stage">
-    <div class="step">1</div>
-    <div class="verb">Sense</div>
-    <div class="what">Digital phenotyping from wearables, app diaries, and social media</div>
+<div class="research-framework">
+  <div class="rf-header">
+    <span class="rf-label">Core loop · Evidence-based digital health interventions</span>
   </div>
-  <div class="stage">
-    <div class="step">2</div>
-    <div class="verb">Model</div>
-    <div class="what">AI algorithms and conversational agents for assessment and intervention</div>
+  <div class="research-cycle">
+    <div class="stage">
+      <div class="step">1</div>
+      <div class="verb">Phenotype</div>
+      <div class="what">Longitudinal characterization via wearables, app diaries, and online traces</div>
+    </div>
+    <div class="stage">
+      <div class="step">2</div>
+      <div class="verb">Intervene</div>
+      <div class="what">Manual- and theory-grounded digital care (CBT-I, MI, structured communication)</div>
+    </div>
+    <div class="stage">
+      <div class="step">3</div>
+      <div class="verb">Validate</div>
+      <div class="what">Cluster and pragmatic randomized trials of clinical and behavioral outcomes</div>
+    </div>
+    <div class="stage">
+      <div class="step">4</div>
+      <div class="verb">Optimize</div>
+      <div class="what">Modeling real-world adherence, drop-out, and remission heterogeneity</div>
+    </div>
   </div>
-  <div class="stage">
-    <div class="step">3</div>
-    <div class="verb">Evaluate</div>
-    <div class="what">Benchmarks and evidence synthesis before agents reach people</div>
+  <div class="research-cycle-return">
+    ↺ Trial and deployment data refine phenotyping — while engagement bottlenecks motivate exploratory AI formats below.
   </div>
-  <div class="stage">
-    <div class="step">4</div>
-    <div class="verb">Validate</div>
-    <div class="what">Randomized trials of real-world effectiveness</div>
+
+  <div class="frontier-track">
+    <div class="rf-header">
+      <span class="rf-label rf-label-muted">Exploratory track · AI-enabled intervention modalities</span>
+      <span class="rf-note">↑ Audited formats graduate into core RCTs</span>
+    </div>
+    <div class="frontier-grid">
+      <div class="frontier-stage">
+        <div class="verb">Explore</div>
+        <div class="what">
+          New AI delivery formats targeting drop-out and low readiness — multi-agent psychotherapy (IRT, CBT-I), wearable-adaptive coaching, and
+          in-situ fact-checking
+        </div>
+      </div>
+      <div class="frontier-stage">
+        <div class="verb">Audit</div>
+        <div class="what">
+          Benchmarks, small-model psychiatric reasoning alignment, and safety synthesis before new formats reach patients in clinical trials
+        </div>
+      </div>
+    </div>
   </div>
 </div>
-<div class="research-cycle-return">↺ Trial and deployment data feed the next round of sensing.</div>

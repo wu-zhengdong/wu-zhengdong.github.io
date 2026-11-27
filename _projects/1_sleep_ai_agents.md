@@ -1,16 +1,13 @@
 ---
 layout: page
-title: AI agents for digital sleep medicine
-description: Wearable-enabled AI agents delivering motivational interviewing, IRT, and CBT-I
+title: Agentic psychotherapy for sleep
+description: Exploratory multi-agent systems delivering imagery rehearsal therapy (IRT) and CBT-I
 importance: 1
-category: ai modeling
+category: exploratory ai and evaluation
 ---
 
-**CUHK, Department of Psychiatry · 2025 – present** · Cycle stages: sense → model → validate
+**CUHK Department of Psychiatry · 2025 – present** · Exploratory track: explore
 
-We build and deploy AI agents that deliver evidence-based sleep therapies — motivational interviewing, imagery rehearsal therapy (IRT), and cognitive behavioral therapy for insomnia (CBT-I) — spanning agent architecture, full-stack development, and cloud deployment.
+Standard self-guided digital sleep programs rely on fixed module sequences and often face steep drop-out, while therapies such as **imagery rehearsal therapy (IRT)** for nightmares require interactive script rescripting that static apps struggle to deliver.
 
-- **Wearables.** Integrate Actigraph, Huawei, and Samsung wearable data, processing accelerometer and PPG signals for sleep–wake detection and sleep-stage classification.
-- **Adaptive coaching.** A wearable-enabled adaptive AI motivational interviewing chatbot for adolescent sleep and physical activity (Knowledge Transfer Impact Project Fund, IPF26GWP21; PI: Dr. Rachel Ngan Yin Chan).
-- **Clinical validation.** A randomized controlled trial of the motivational interviewing chatbot.
-- **Adherence and remission.** Machine learning models that predict adherence and remission in self-help digital CBT-I.
+We design and prototype **role-structured AI agents** for IRT and cognitive behavioral therapy for insomnia (CBT-I) — spanning multi-agent clinical workflows, wearable signal integration, safety guardrails, and full-stack deployment — to test how new AI modalities can overcome bottlenecks in conventional digital sleep care before entering formal randomized trials (see also our core [motivational interviewing trial](/projects/1d_mi_sleep_trial/)).
