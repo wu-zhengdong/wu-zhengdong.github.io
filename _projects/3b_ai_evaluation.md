@@ -7,7 +7,7 @@ category: exploratory ai and evaluation
 related_publications: true
 ---
 
-**CUHK Department of Psychiatry & HKU D²4H** · Exploratory track: audit
+**CUHK Department of Psychiatry & HKU D²4H** · Core loop: audit gate
 
 Before exploratory AI modalities reach patients or enter clinical trials, we audit their factual accuracy, clinical reasoning fidelity, and safety boundaries.
 

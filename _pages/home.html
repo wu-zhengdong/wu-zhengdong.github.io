@@ -22,8 +22,9 @@ home_js: true
           <span class="w grad" style="--i:5">evidence.</span>
         </h1>
         <p class="lede">
-          I'm <strong>Zhengdong Wu</strong>. I study evidence-based digital health interventions &mdash; sensing behavior with wearables and apps,
-          building AI-enabled care for <strong>sleep and adolescent mental health</strong>, and testing it in randomized trials.
+          I'm <strong>Zhengdong Wu</strong>. I build and test <strong>digital health interventions end to end</strong>: sensing behavior with wearables and
+          apps, delivering AI-enabled care, and proving it works in randomized trials. My work spans <strong>adolescent sleep</strong> and
+          <strong>vaccine confidence</strong>.
         </p>
         <div class="cta">
           <a class="btn btn--primary" href="#publications">Selected publications <span aria-hidden="true">&rarr;</span></a>
@@ -33,7 +34,7 @@ home_js: true
       </div>
 
       <div class="hero-viz" id="cycle">
-        <svg class="cycle" viewBox="0 0 560 560" role="img" aria-label="Research cycle: Sense, Model, Evaluate, Validate, feeding back into Sense">
+        <svg class="cycle" viewBox="0 0 560 560" role="img" aria-label="Research cycle: Phenotype, Intervene, an Audit gate, Validate, Optimize, feeding back into Phenotype">
           <defs>
             <linearGradient id="g-ring" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stop-color="var(--accent)" stop-opacity=".55"/>
@@ -70,37 +71,43 @@ home_js: true
           <text class="core-v" x="280" y="296" text-anchor="middle">loop</text>
           <text class="core-s" x="280" y="320" text-anchor="middle">each round feeds the next</text>
 
-          <g class="node" data-i="0" tabindex="0" role="button" aria-label="Sense" transform="translate(280 90)">
+          <g class="node" data-i="0" tabindex="0" role="button" aria-label="Phenotype" transform="translate(280 90)">
             <circle class="halo" r="34"/><circle class="ring" r="22"/><circle class="dot" r="6"/>
             <text class="n-num" y="-50" text-anchor="middle">01</text>
-            <text class="n-lab" y="-66" text-anchor="middle">Sense</text>
+            <text class="n-lab" y="-66" text-anchor="middle">Phenotype</text>
           </g>
-          <g class="node" data-i="1" tabindex="0" role="button" aria-label="Model" transform="translate(470 280)">
+          <g class="node" data-i="1" tabindex="0" role="button" aria-label="Intervene" transform="translate(470 280)">
             <circle class="halo" r="34"/><circle class="ring" r="22"/><circle class="dot" r="6"/>
             <text class="n-num" x="-4" y="-34" text-anchor="middle">02</text>
-            <text class="n-lab" x="0" y="46" text-anchor="middle">Model</text>
+            <text class="n-lab" x="0" y="46" text-anchor="middle">Intervene</text>
           </g>
-          <g class="node" data-i="2" tabindex="0" role="button" aria-label="Evaluate" transform="translate(280 470)">
+          <!-- Audit is a gate on the ring between Intervene and Validate, not a full stage -->
+          <g class="node gate" data-i="2" tabindex="0" role="button" aria-label="Audit gate" transform="translate(414.35 414.35)">
+            <circle class="halo" r="26"/><rect class="ring" x="-11" y="-11" width="22" height="22" rx="3" transform="rotate(45)"/><circle class="dot" r="4"/>
+            <text class="n-num" x="26" y="2" text-anchor="start">GATE</text>
+            <text class="n-lab" x="26" y="22" text-anchor="start">Audit</text>
+          </g>
+          <g class="node" data-i="3" tabindex="0" role="button" aria-label="Validate" transform="translate(280 470)">
             <circle class="halo" r="34"/><circle class="ring" r="22"/><circle class="dot" r="6"/>
             <text class="n-num" y="52" text-anchor="middle">03</text>
-            <text class="n-lab" y="76" text-anchor="middle">Evaluate</text>
+            <text class="n-lab" y="76" text-anchor="middle">Validate</text>
           </g>
-          <g class="node" data-i="3" tabindex="0" role="button" aria-label="Validate" transform="translate(90 280)">
+          <g class="node" data-i="4" tabindex="0" role="button" aria-label="Optimize" transform="translate(90 280)">
             <circle class="halo" r="34"/><circle class="ring" r="22"/><circle class="dot" r="6"/>
             <text class="n-num" x="4" y="-34" text-anchor="middle">04</text>
-            <text class="n-lab" x="0" y="46" text-anchor="middle">Validate</text>
+            <text class="n-lab" x="0" y="46" text-anchor="middle">Optimize</text>
           </g>
         </svg>
 
         <div class="stage" id="stage" aria-live="polite">
           <div class="stage-head">
             <span class="stage-num" id="stage-num">01</span>
-            <span class="stage-name" id="stage-name">Sense</span>
+            <span class="stage-name" id="stage-name">Phenotype</span>
             <span class="stage-desc" id="stage-desc"></span>
           </div>
           <div class="stage-cols">
-            <div><span class="tag tag--hku">HKU &middot; completed</span><p id="stage-hku"></p></div>
-            <div><span class="tag tag--cuhk">CUHK &middot; ongoing</span><p id="stage-cuhk"></p></div>
+            <div><span class="tag tag--hku">Vaccine &middot; HKU, completed</span><p id="stage-hku"></p></div>
+            <div><span class="tag tag--cuhk">Sleep &middot; CUHK, ongoing</span><p id="stage-cuhk"></p></div>
           </div>
         </div>
       </div>
@@ -124,8 +131,9 @@ home_js: true
       <div class="about">
         <div class="about-text reveal">
           <p class="big">
-            My research follows <a href="{{ '/research/' | relative_url }}">one framework</a>: characterize behavior and risk through digital phenotyping,
-            deliver theory-grounded digital interventions, validate them in randomized controlled trials, and model adherence and remission in the real world.
+            I follow <a href="{{ '/research/' | relative_url }}">one framework</a> for taking a digital intervention from idea to evidence: sense behavior
+            and risk through digital phenotyping, build theory-grounded and increasingly AI-enabled interventions, audit and validate them in randomized
+            controlled trials, and model adherence and response to optimize the next round.
           </p>
           <p>
             At <strong>CUHK</strong> I apply it to sleep and adolescent mental health. I built
@@ -140,6 +148,7 @@ home_js: true
             Before that, at <strong>The University of Hong Kong</strong> (D&sup2;4H), I worked on vaccine communication: social listening, multilingual
             vaccine chatbots validated in randomized trials across Asia, and an in-situ AI fact-checking extension.
           </p>
+          <p>The disease changes; the loop doesn&rsquo;t.</p>
         </div>
 
         <div class="stats reveal">
@@ -206,7 +215,7 @@ home_js: true
     <!-- ───────────── CONTACT ───────────── -->
     <section class="section container contact reveal" id="contact">
       <h2>Let&rsquo;s build the <span class="grad">evidence</span> together.</h2>
-      <p>Open to conversations on digital phenotyping, AI-enabled care, and trial design for sleep and adolescent mental health.</p>
+      <p>Open to conversations on AI-enabled digital health interventions, digital phenotyping, and trial design.</p>
       <div class="links">
         <a class="btn btn--primary" href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>
         <a class="btn" href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}" target="_blank" rel="noopener">Google Scholar</a>

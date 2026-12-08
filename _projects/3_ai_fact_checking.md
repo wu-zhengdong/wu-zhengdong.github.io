@@ -7,6 +7,6 @@ category: exploratory ai and evaluation
 related_publications: true
 ---
 
-**HKU School of Public Health & D²4H** · Exploratory track: explore → audit
+**HKU School of Public Health & D²4H** · Core loop: intervene → validate (exploratory AI modality)
 
 Exploring an **in-situ digital intervention modality** beyond standalone clinic leaflets or apps: an AI fact-checking browser extension (Python + Vue) that detects and contextualizes HPV vaccine misinformation during everyday web browsing, evaluated in a randomized experiment in China {% cite wu2026factcheck %}.

@@ -6,7 +6,7 @@ importance: 1
 category: exploratory ai and evaluation
 ---
 
-**CUHK Department of Psychiatry · 2025 – present** · Exploratory track: explore
+**CUHK Department of Psychiatry · 2025 – present** · Core loop: intervene (exploratory AI modality)
 
 Standard self-guided digital sleep programs rely on fixed module sequences and often face steep drop-out, while therapies such as **imagery rehearsal therapy (IRT)** for nightmares require interactive script rescripting that static apps struggle to deliver.
 
