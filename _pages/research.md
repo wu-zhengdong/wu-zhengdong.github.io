@@ -7,8 +7,6 @@ nav: true
 nav_order: 1
 ---
 
-My research centers on **evidence-based digital health interventions** — taking behavioral and clinical care around a closed loop from everyday phenotyping to randomized trials and real-world adherence modeling, while dedicating an exploratory track to new AI-enabled formats where standard self-guided care falls short:
-
 {% include research_cycle.html %}
 
 ## Research interests

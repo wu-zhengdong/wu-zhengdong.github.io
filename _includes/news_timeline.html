@@ -1,0 +1,11 @@
+{%- comment -%} News timeline. Optional include.limit. {%- endcomment -%}
+<ol class="timeline">
+  {% assign items = site.news | sort: "date" | reverse %}
+  {% assign max = include.limit | default: items.size %}
+  {% for n in items limit: max %}
+  <li class="reveal">
+    <time datetime="{{ n.date | date: '%Y-%m-%d' }}">{{ n.date | date: "%b %Y" }}</time>
+    <div class="tl-body">{{ n.content | strip }}</div>
+  </li>
+  {% endfor %}
+</ol>

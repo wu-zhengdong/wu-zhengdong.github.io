@@ -1,0 +1,31 @@
+---
+layout: shell
+---
+{%- comment -%}
+  Replaces the al-folio "page" layout. Used by research, publications, projects, news and every project page.
+{%- endcomment -%}
+{% if page.redirect %}
+  {% if page.redirect == true %}{% assign redirect = site.baseurl | append: '/' %}{% else %}{% assign redirect = page.redirect | relative_url %}{% endif %}
+  <meta http-equiv="refresh" content="3; url={{ redirect }}">
+{% endif %}
+<main class="page container" id="top">
+  <header class="page-head">
+    {% if page.collection == 'projects' %}<a class="crumb" href="{{ '/projects/' | relative_url }}">&larr; Projects</a>{% endif %}
+    <span class="eyebrow">{% if page.collection == 'projects' %}{{ page.category }}{% else %}Zhengdong Wu{% endif %}</span>
+    <h1 class="page-title">{% if page.collection == 'projects' %}{{ page.title }}{% else %}{{ page.title | capitalize }}{% endif %}</h1>
+    {% if page.description %}<p class="page-desc">{{ page.description }}</p>{% endif %}
+  </header>
+
+  <article class="prose">
+    {{ content }}
+  </article>
+
+  {% if page.related_publications %}
+  <section class="refs">
+    <h2>References</h2>
+    <div class="publications">
+      {% bibliography --cited_in_order %}
+    </div>
+  </section>
+  {% endif %}
+</main>

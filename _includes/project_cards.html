@@ -1,0 +1,24 @@
+{%- comment -%} Project card grid with category filter. Used by the home page and the projects page. {%- endcomment -%}
+<div class="filters reveal" role="tablist" aria-label="Filter projects">
+  <button class="filter is-on" data-f="all" type="button">All</button>
+  <button class="filter" data-f="digital phenotyping" type="button">Digital phenotyping</button>
+  <button class="filter" data-f="evidence-based interventions" type="button">Interventions</button>
+  <button class="filter" data-f="exploratory ai and evaluation" type="button">Exploratory AI</button>
+</div>
+<div class="projects">
+  {% assign cats = "digital phenotyping|evidence-based interventions|exploratory ai and evaluation" | split: "|" %}
+  {% for cat in cats %}
+    {% assign group = site.projects | where: "category", cat | sort: "importance" %}
+    {% for p in group %}
+    <a class="proj spot" href="{{ p.url | relative_url }}" data-cat="{{ cat }}">
+      <div class="proj-top">
+        <span class="proj-cat">{{ cat }}</span>
+        {% if p.img %}<img src="{{ p.img | relative_url }}" alt="" width="40" height="40" loading="lazy">{% endif %}
+      </div>
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.description }}</p>
+      <span class="proj-go" aria-hidden="true">&rarr;</span>
+    </a>
+    {% endfor %}
+  {% endfor %}
+</div>
