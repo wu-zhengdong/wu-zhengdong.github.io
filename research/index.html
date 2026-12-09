@@ -1,0 +1,227 @@
+<!DOCTYPE html> <html lang="en" data-theme="light"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>Research · Zhengdong Wu</title> <meta name="description" content="Digital health interventions end to end, from everyday phenotyping to randomized trials."> <meta name="theme-color" content="#f5f6f8"> <link rel="icon" href="/assets/img/favicon.png"> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap"> <link rel="stylesheet" href="/assets/css/site.css"> <script>
+    /* Theme: a saved manual choice wins; otherwise light. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('next-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') { t = 'light'; }
+      document.documentElement.dataset.theme = t;
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.content = t === 'light' ? '#f5f6f8' : '#06080d';
+    })();
+  </script> </head> <body class=""> <div class="bg" aria-hidden="true"> <div class="bg-grid"></div> <div class="bg-glow bg-glow--a"></div> <div class="bg-glow bg-glow--b"></div> <div class="bg-spot" id="bg-spot"></div> </div> <header class="nav" id="nav"> <a class="nav-brand" href="/"><span class="nav-dot"></span>Zhengdong <b>Wu</b></a> <nav class="nav-links" aria-label="Primary"> <a href="/research/" class="is-on" aria-current="page">Research</a> <a href="/publications/">Publications</a> <a href="/projects/">Projects</a> <a href="/news/">News</a> <a href="/#contact">Contact</a> </nav> <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light / dark theme"> <svg class="i-moon" viewbox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg> <svg class="i-sun" viewbox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg> </button> </header> <main class="page container" id="top"> <header class="page-head"> <h1 class="page-title">Research</h1> <p class="page-desc">Digital health interventions end to end, from everyday phenotyping to randomized trials.</p> </header> <article class="prose"> <p>I follow one loop: <strong>phenotype, intervene, audit, validate, optimize.</strong> I have run it in two settings, vaccine communication (HKU, completed) and adolescent sleep and mental health (CUHK, ongoing). <strong>Audit is a gate:</strong> AI-enabled interventions are checked for accuracy, clinical reasoning, and safety before they enter a trial.</p> <style>
+  .rdm-wrap { --rdm-card: var(--bg-2); }
+  [data-theme="dark"] .rdm-wrap { --rdm-card: #141a26; }
+  .rdm-wrap {
+    margin: 1.25rem 0 2rem;
+    width: 100%;
+  }
+  .rdm-desktop-shell {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+  .rdm-canvas {
+    position: relative;
+    width: 1000px;
+    height: 900px;
+    background: transparent;
+    font-family: var(--font-body);
+    color: var(--text);
+    overflow: hidden;
+    transform-origin: top left;
+    transform: scale(var(--rdm-scale, 0.9));
+  }
+  .rdm-node {
+    position: absolute;
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .rdm-node-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--rdm-card);
+    border: 1px solid var(--line-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  }
+  .rdm-node-card {
+    background: var(--rdm-card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 14px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  }
+  .rdm-node-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.25;
+  }
+  .rdm-node-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+  .rdm-stage {
+    font: 500 10px var(--font-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 3px;
+  }
+  .rdm-stage.is-gate { color: var(--warm); }
+  .rdm-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--rdm-card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .rdm-node-icon, .rdm-node-card { transition: border-color .35s, background .35s, box-shadow .35s, transform .35s; }
+  .rdm-node { cursor: default; outline: none; }
+  .rdm-node.is-active .rdm-node-icon { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--rdm-card)); box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 14%, transparent); transform: scale(1.1); }
+  .rdm-node.is-active .rdm-node-card { border-color: var(--line-strong); box-shadow: 0 8px 20px -8px rgba(16, 24, 40, 0.25); transform: translateY(-2px); }
+  .rdm-orb, .rdm-mobile-orb { --orb-ink: #ffffff; --orb-ink-2: rgba(255, 255, 255, 0.85); }
+  [data-theme="dark"] .rdm-orb, [data-theme="dark"] .rdm-mobile-orb { --orb-ink: #06080d; --orb-ink-2: rgba(6, 8, 13, 0.72); }
+  .rdm-orb > div:first-child, .rdm-mobile-orb > div:first-child { color: var(--orb-ink) !important; }
+  .rdm-orb > div:last-child, .rdm-mobile-orb > div:last-child { color: var(--orb-ink-2) !important; }
+  .rdm-orb { animation: rdmBreathe 4.5s ease-in-out infinite; }
+  @keyframes rdmBreathe {
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 28%, transparent); }
+    50% { box-shadow: 0 0 0 22px transparent; }
+  }
+  .rdm-twinkle { animation: rdmTwinkle 3.2s ease-in-out infinite; }
+  .rdm-twinkle:nth-of-type(2n) { animation-delay: -1.1s; }
+  .rdm-twinkle:nth-of-type(3n) { animation-delay: -2.2s; }
+  @keyframes rdmTwinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+  @media (prefers-reduced-motion: reduce) { .rdm-orb, .rdm-twinkle { animation: none; } }
+  .rdm-mobile {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px 18px;
+    font-family: var(--font-body);
+    color: var(--text);
+  }
+  @media (max-width: 640px) {
+    .rdm-desktop-shell {
+      display: none;
+    }
+    .rdm-mobile {
+      display: block;
+    }
+    .rdm-mobile-orb {
+      width: 164px;
+      height: 164px;
+      margin: 20px auto;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      padding: 18px;
+      box-shadow: 0 0 0 14px color-mix(in srgb, var(--accent) 9%, transparent);
+    }
+    .rdm-mobile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .rdm-mobile-item {
+      background: var(--rdm-card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+    .rdm-mobile-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 16px;
+    }
+  }
+</style> <div class="rdm-wrap"> <div class="rdm-desktop-shell" id="rdm-shell"> <div class="rdm-canvas" id="rdm-canvas"> <svg aria-hidden="true" width="1000" height="900" viewbox="0 0 1000 900" style="position: absolute; left: 0; top: 0"> <circle cx="500" cy="480" r="300" fill="none" stroke="var(--line)" stroke-width="1"></circle> <circle cx="500" cy="480" r="240" fill="none" stroke="var(--line-strong)" stroke-width="1.2" stroke-dasharray="4 7"></circle> <circle id="rdm-trail" cx="500" cy="480" r="240" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" pathlength="100" stroke-dasharray="11 89" stroke-opacity="0.8" transform="rotate(-90 500 480)"></circle> <circle cx="500" cy="480" r="150" fill="color-mix(in srgb, var(--accent) 7%, var(--rdm-card))"></circle> <circle cx="500" cy="480" r="150" fill="none" stroke="var(--line)" stroke-width="1"></circle> <circle class="rdm-twinkle" cx="620" cy="272" r="3.5" fill="var(--warm)"></circle> <circle class="rdm-twinkle" cx="740" cy="480" r="3.5" fill="var(--warm)"></circle> <circle class="rdm-twinkle" cx="620" cy="688" r="3.5" fill="var(--warm)"></circle> <circle class="rdm-twinkle" cx="380" cy="688" r="3.5" fill="var(--warm)"></circle> <circle class="rdm-twinkle" cx="260" cy="480" r="3.5" fill="var(--warm)"></circle> <circle class="rdm-twinkle" cx="380" cy="272" r="3.5" fill="var(--warm)"></circle> <circle id="rdm-head" cx="500" cy="240" r="7" fill="var(--accent)" stroke="var(--rdm-card)" stroke-width="2.5"></circle> <circle class="rdm-twinkle" cx="168" cy="230" r="5" fill="var(--warm)" fill-opacity=".38"></circle> <circle class="rdm-twinkle" cx="840" cy="250" r="4" fill="var(--warm)" fill-opacity=".38"></circle> <circle class="rdm-twinkle" cx="860" cy="700" r="6" fill="var(--warm)" fill-opacity=".38"></circle> <circle class="rdm-twinkle" cx="150" cy="720" r="4" fill="var(--warm)" fill-opacity=".38"></circle> </svg> <div style="position: absolute; left: 64px; top: 52px; width: 872px; display: flex; flex-direction: column; gap: 14px"> <div style="display: flex; align-items: center; gap: 10px"> <svg aria-hidden="true" width="26" height="26" viewbox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M9 3h6"></path> <path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path> <path d="M7.5 15h9"></path> </svg> <h2 style=" margin: 0; font-family: var(--font-display); font-size: 30px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); "> Worked example: the sleep program </h2> </div> <p style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--muted); max-width: 860px"> The through-line of my sleep program is building AI that doesn’t just <em style="font-weight: 600; color: var(--warm)">talk</em> to people, but <em style="font-weight: 600; color: var(--warm)">delivers therapy</em> proven to work. Each node below is one stage of the loop, in order. </p> </div> <div class="rdm-orb" style=" position: absolute; left: 400px; top: 380px; width: 200px; height: 200px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; box-sizing: border-box; padding: 24px; "> <div style="font-family: var(--font-display); font-size: 25px; font-weight: 600; line-height: 1.15; color: #fff"> AI-delivered<br>therapy </div> <div style="font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.82)">sleep · mental health</div> </div> <div class="rdm-node" data-i="0" tabindex="0" style="left: 400px; top: 208px"> <div class="rdm-node-icon"> <svg aria-hidden="true" width="28" height="28" viewbox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"> <rect x="7" y="6" width="10" height="12" rx="3"></rect> <path d="M9 6l.5-3h5L15 6"></path> <path d="M9 18l.5 3h5L15 18"></path> <path d="M12 10v2l1.5 1"></path> </svg> </div> <div class="rdm-node-card"> <div class="rdm-stage">Phenotype</div> <div class="rdm-node-title">Digital phenotyping</div> <div class="rdm-node-sub">Wearables + daily diaries</div> </div> </div> <div class="rdm-node" data-i="1" tabindex="0" style="left: 608px; top: 328px"> <div class="rdm-node-icon"> <svg aria-hidden="true" width="28" height="28" viewbox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"> <path d="M4 19V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8z"></path> <path d="M8.5 10h.01"></path> <path d="M12 10h.01"></path> <path d="M15.5 10h.01"></path> </svg> </div> <div class="rdm-node-card"> <div class="rdm-stage">Intervene</div> <div class="rdm-node-title">Therapy agents</div> <div class="rdm-node-sub">MI · IRT · CBT-I</div> </div> </div> <div class="rdm-node" data-i="2" tabindex="0" style="left: 608px; top: 568px"> <div class="rdm-node-icon"> <svg aria-hidden="true" width="28" height="28" viewbox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"> <path d="M12 3l7 3v5c0 5-3 8.5-7 10c-4-1.5-7-5-7-10V6z"></path> <path d="M9 12l2 2l4-4"></path> </svg> </div> <div class="rdm-node-card"> <div class="rdm-stage is-gate">Audit</div> <div class="rdm-node-title">Fidelity &amp; safety</div> <div class="rdm-node-sub">Is the AI doing the therapy?</div> </div> </div> <div class="rdm-node" data-i="3" tabindex="0" style="left: 400px; top: 688px"> <div class="rdm-node-icon"> <svg aria-hidden="true" width="28" height="28" viewbox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"> <path d="M12 21v-8"></path> <path d="M12 13L6 6"></path> <path d="M12 13l6-7"></path> <path d="M6 10V6h4"></path> <path d="M18 10V6h-4"></path> </svg> </div> <div class="rdm-node-card"> <div class="rdm-stage">Validate</div> <div class="rdm-node-title">Randomized trials</div> <div class="rdm-node-sub">RCT · MRT · non-inferiority</div> </div> </div> <div class="rdm-node" data-i="4" tabindex="0" style="left: 192px; top: 568px"> <div class="rdm-node-icon"> <svg aria-hidden="true" width="28" height="28" viewbox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="8"></circle> <circle cx="12" cy="12" r="4"></circle> <circle cx="12" cy="12" r="0.8"></circle> </svg> </div> <div class="rdm-node-card"> <div class="rdm-stage">Optimize</div> <div class="rdm-node-title">Adaptive delivery</div> <div class="rdm-node-sub">Right person, right moment</div> </div> </div> <div class="rdm-node" data-i="5" tabindex="0" style="left: 192px; top: 328px"> <div class="rdm-node-icon"> <svg aria-hidden="true" width="28" height="28" viewbox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="9"></circle> <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse> <path d="M3 12h18"></path> </svg> </div> <div class="rdm-node-card"> <div class="rdm-stage">Scale</div> <div class="rdm-node-title">Multi-site scale-up</div> <div class="rdm-node-sub">Multilingual, multi-region</div> </div> </div> <div style="position: absolute; left: 64px; top: 836px; width: 872px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap"> <div class="rdm-pill"> <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0"></span> <span><strong style="font-weight: 600; color: var(--text)">Home domain</strong> · sleep as a gateway to mental health</span> </div> <div class="rdm-pill"> <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--warm); flex-shrink: 0"></span> <span><strong style="font-weight: 600; color: var(--text)">Proven first in</strong> · vaccine communication trials</span> </div> </div> </div> </div> <div class="rdm-mobile"> <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px"> <svg aria-hidden="true" width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M9 3h6"></path> <path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path> <path d="M7.5 15h9"></path> </svg> <h2 style="margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--text)"> Worked example: the sleep program </h2> </div> <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--muted)"> The through-line of my sleep program is building AI that doesn’t just <em style="font-weight: 600; color: var(--warm)">talk</em> to people, but <em style="font-weight: 600; color: var(--warm)">delivers therapy</em> proven to work. Each node below is one stage of the loop, in order. </p> <div class="rdm-mobile-orb"> <div style="font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1.15; color: #fff"> AI-delivered<br>therapy </div> <div style="font-size: 11px; font-weight: 500; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.82)">sleep · mental health</div> </div> <div class="rdm-mobile-grid"> <div class="rdm-mobile-item"> <div class="rdm-stage">Phenotype</div> <div class="rdm-node-title">Digital phenotyping</div> <div class="rdm-node-sub">Wearables + daily diaries</div> </div> <div class="rdm-mobile-item"> <div class="rdm-stage">Intervene</div> <div class="rdm-node-title">Therapy agents</div> <div class="rdm-node-sub">MI · IRT · CBT-I</div> </div> <div class="rdm-mobile-item"> <div class="rdm-stage is-gate">Audit</div> <div class="rdm-node-title">Fidelity &amp; safety</div> <div class="rdm-node-sub">Is the AI doing the therapy?</div> </div> <div class="rdm-mobile-item"> <div class="rdm-stage">Validate</div> <div class="rdm-node-title">Randomized trials</div> <div class="rdm-node-sub">RCT · MRT · non-inferiority</div> </div> <div class="rdm-mobile-item"> <div class="rdm-stage">Optimize</div> <div class="rdm-node-title">Adaptive delivery</div> <div class="rdm-node-sub">Right person, right moment</div> </div> <div class="rdm-mobile-item"> <div class="rdm-stage">Scale</div> <div class="rdm-node-title">Multi-site scale-up</div> <div class="rdm-node-sub">Multilingual, multi-region</div> </div> </div> <div class="rdm-mobile-pills"> <div class="rdm-pill"> <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0"></span> <span><strong style="font-weight: 600; color: var(--text)">Home domain</strong> · sleep as a gateway to mental health</span> </div> <div class="rdm-pill"> <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--warm); flex-shrink: 0"></span> <span><strong style="font-weight: 600; color: var(--text)">Proven first in</strong> · vaccine communication trials</span> </div> </div> </div> </div> <script>
+  (function () {
+    var shell = document.getElementById("rdm-shell");
+    var canvas = document.getElementById("rdm-canvas");
+    if (!shell || !canvas) return;
+    function syncScale() {
+      var w = shell.clientWidth;
+      if (!w) return;
+      var s = Math.min(w / 1000, 1);
+      canvas.style.setProperty("--rdm-scale", s);
+      shell.style.height = Math.round(900 * s) + "px";
+    }
+    syncScale();
+
+    // Orbit animation: a light travels the dashed ring and each node lights up as it arrives.
+    var nodes = Array.prototype.slice.call(shell.querySelectorAll(".rdm-node"));
+    var trail = document.getElementById("rdm-trail"), head = document.getElementById("rdm-head");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var CX = 500, CY = 480, R = 240, LOOP = 24000, holdUntil = 0, current = -1, visible = true;
+    function show(i) {
+      if (i === current) return;
+      current = i;
+      nodes.forEach(function (n, k) { n.classList.toggle("is-active", k === i); });
+    }
+    nodes.forEach(function (n, i) {
+      var pick = function () { holdUntil = performance.now() + 6000; show(i); };
+      n.addEventListener("mouseenter", pick);
+      n.addEventListener("focus", pick);
+      n.addEventListener("click", pick);
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0.05 }).observe(shell);
+    }
+    function frame(now) {
+      if (visible) {
+        var t = (now % LOOP) / LOOP, a = -Math.PI / 2 + t * Math.PI * 2;
+        head.setAttribute("cx", (CX + R * Math.cos(a)).toFixed(2));
+        head.setAttribute("cy", (CY + R * Math.sin(a)).toFixed(2));
+        trail.setAttribute("stroke-dashoffset", (11 - t * 100).toFixed(2));
+        if (now > holdUntil) show(Math.round(t * 6) % 6);
+      }
+      requestAnimationFrame(frame);
+    }
+    show(0);
+    if (reduce) {
+      trail.setAttribute("stroke-dasharray", "0 100");
+    } else {
+      requestAnimationFrame(frame);
+    }
+
+    if (window.ResizeObserver) {
+      new ResizeObserver(syncScale).observe(shell);
+    } else {
+      window.addEventListener("resize", syncScale);
+    }
+  })();
+</script> <h2 id="research-agenda">Research agenda</h2> <p><strong>1. How should AI agents be evaluated before they reach patients?</strong> Building an audit-to-trial pathway: benchmarks, then clinical-reasoning and safety review, then pilot, then randomized trial.</p> <p><strong>2. Can everyday sensing make interventions adaptive?</strong> Using wearable and diary signals to tailor coaching to a person’s readiness for change, and testing that against fixed programs.</p> <p><strong>3. Who benefits, and who drops out?</strong> Predicting adherence and response to target adaptive support and inform optimization trials.</p> <p>These questions are not specific to one disease. Sleep and vaccine communication are where I test them.</p> <h2 id="interests">Interests</h2> <p>Digital phenotyping with wearables and smartphone diaries; LLM chatbots and role-structured agents for behavior change and psychotherapy; benchmarks, clinical reasoning, and safety evaluation of health AI; engagement, adherence, and response prediction. Applications: adolescent sleep and mental health (CBT-I, motivational interviewing, imagery rehearsal therapy) and vaccine confidence.</p> </article> </main> <footer class="foot container"> <span>© 2026 Zhengdong Wu · Department of Psychiatry, The Chinese University of Hong Kong</span> </footer> <script src="/assets/js/site.js" defer></script> </body> </html>
