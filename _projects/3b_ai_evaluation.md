@@ -2,12 +2,14 @@
 layout: page
 title: Evaluating LLMs and AI agents for health
 description: Benchmarks, psychiatric-reasoning alignment, and safety synthesis before AI modalities enter clinical trials
-importance: 3
-category: exploratory ai and evaluation
 related_publications: true
+permalink: /projects/ai-evaluation/
+stages: [audit]
+order: 8
+featured: true
 ---
 
-**CUHK Department of Psychiatry & HKU D²4H** · Core loop: audit gate
+**CUHK Department of Psychiatry & HKU D²4H**
 
 Before exploratory AI modalities reach patients or enter clinical trials, we audit their factual accuracy, clinical reasoning fidelity, and safety boundaries.
 

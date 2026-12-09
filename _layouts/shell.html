@@ -18,11 +18,11 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
   <script>
-    /* Theme: a saved manual choice wins; otherwise follow the visitor's local clock (06:00-18:00 = light). */
+    /* Theme: a saved manual choice wins; otherwise light. */
     (function () {
       var t = null;
       try { t = localStorage.getItem('next-theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') { var h = new Date().getHours(); t = (h >= 6 && h < 18) ? 'light' : 'dark'; }
+      if (t !== 'light' && t !== 'dark') { t = 'light'; }
       document.documentElement.dataset.theme = t;
       var m = document.querySelector('meta[name="theme-color"]');
       if (m) m.content = t === 'light' ? '#f5f6f8' : '#06080d';
@@ -59,7 +59,6 @@
   </footer>
 
   <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
-  {% if page.home_js %}<script src="{{ '/assets/js/home.js' | relative_url }}" defer></script>{% endif %}
   {% if content contains 'altmetric-embed' %}
   <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
   <script async src="https://badge.dimensions.ai/badge.js" charset="utf-8"></script>

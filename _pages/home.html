@@ -3,210 +3,91 @@ layout: shell
 title: Zhengdong Wu
 permalink: /
 nav: false
-home_js: true
 ---
 <main id="top">
-    <!-- ───────────── HERO ───────────── -->
-    <section class="hero container">
-      <div class="hero-copy">
-        <a class="chip" href="https://www.psy.cuhk.edu.hk/" target="_blank" rel="noopener">
-          <img src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Zhengdong Wu" width="28" height="28">
-          <span>Ph.D. student · Psychiatry · CUHK</span>
-        </a>
-        <h1 class="headline" aria-label="From everyday data to clinical evidence.">
-          <span class="w" style="--i:0">From</span>
-          <span class="w" style="--i:1">everyday</span>
-          <span class="w" style="--i:2">data</span>
-          <span class="w" style="--i:3">to</span>
-          <span class="w grad" style="--i:4">clinical</span>
-          <span class="w grad" style="--i:5">evidence.</span>
-        </h1>
-        <p class="lede">
+    <!-- ───────────── HERO / ABOUT ───────────── -->
+    <section class="hero container" id="about">
+      <a class="chip" href="https://www.psy.cuhk.edu.hk/" target="_blank" rel="noopener">
+        <img src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Zhengdong Wu" width="40" height="40">
+        <span>Ph.D. student · Psychiatry · CUHK</span>
+      </a>
+      <h1 class="headline" aria-label="From AI prototype to clinical trial.">
+        <span class="w" style="--i:0">From</span>
+        <span class="w" style="--i:1">AI</span>
+        <span class="w" style="--i:2">prototype</span>
+        <span class="w" style="--i:3">to</span>
+        <span class="w grad" style="--i:4">clinical</span>
+        <span class="w grad" style="--i:5">trial.</span>
+      </h1>
+      <div class="about-prose">
+        <p class="lead">
           I'm <strong>Zhengdong Wu</strong>. I build and test <strong>digital health interventions end to end</strong>: sensing behavior with wearables and
-          apps, delivering AI-enabled care, and proving it works in randomized trials. My work spans <strong>adolescent sleep</strong> and
-          <strong>vaccine confidence</strong>.
+          apps, delivering AI-enabled care, and showing it works in randomized trials.
         </p>
         <div class="cta">
-          <a class="btn btn--primary" href="#publications">Selected publications <span aria-hidden="true">&rarr;</span></a>
-          <a class="btn" href="{{ '/research/' | relative_url }}">Research framework</a>
+          <a class="btn btn--primary" href="{{ '/publications/' | relative_url }}">Publications <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn" href="{{ '/research/' | relative_url }}">Research</a>
           <a class="btn btn--ghost" href="mailto:{{ site.data.socials.email }}">Email</a>
         </div>
-      </div>
-
-      <div class="hero-viz" id="cycle">
-        <svg class="cycle" viewBox="0 0 560 560" role="img" aria-label="Research cycle: Phenotype, Intervene, an Audit gate, Validate, Optimize, feeding back into Phenotype">
-          <defs>
-            <linearGradient id="g-ring" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="var(--accent)" stop-opacity=".55"/>
-              <stop offset="1" stop-color="var(--accent-2)" stop-opacity=".25"/>
-            </linearGradient>
-            <linearGradient id="g-trail" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="var(--accent-2)"/>
-              <stop offset="1" stop-color="var(--accent)"/>
-            </linearGradient>
-            <radialGradient id="g-core" cx=".5" cy=".5" r=".5">
-              <stop offset="0" stop-color="var(--accent)" stop-opacity=".22"/>
-              <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
-            </radialGradient>
-            <filter id="f-glow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="5" result="b"/>
-              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-          </defs>
-
-          <circle cx="280" cy="280" r="150" fill="url(#g-core)"/>
-          <circle class="ticks" cx="280" cy="280" r="236" fill="none" stroke="var(--line-strong)" stroke-width="6" stroke-dasharray="1 15.45" opacity=".7"/>
-          <circle class="inner-dash" cx="280" cy="280" r="132" fill="none" stroke="var(--line-strong)" stroke-dasharray="3 7"/>
-          <circle cx="280" cy="280" r="190" fill="none" stroke="url(#g-ring)" stroke-width="1.25"/>
-          <circle id="trail" cx="280" cy="280" r="190" fill="none" stroke="url(#g-trail)" stroke-width="3" stroke-linecap="round"
-                  pathLength="100" stroke-dasharray="15 85" transform="rotate(-90 280 280)" filter="url(#f-glow)"/>
-          <circle id="head" r="6" fill="var(--accent)" filter="url(#f-glow)"/>
-
-          <!-- direction chevrons -->
-          <g fill="var(--accent)" opacity=".7">
-            <path d="M445 180l9 14-9 3z" transform="rotate(25 280 280)"/>
-          </g>
-
-          <text class="core-k" x="280" y="266" text-anchor="middle">EVIDENCE</text>
-          <text class="core-v" x="280" y="296" text-anchor="middle">loop</text>
-          <text class="core-s" x="280" y="320" text-anchor="middle">each round feeds the next</text>
-
-          <g class="node" data-i="0" tabindex="0" role="button" aria-label="Phenotype" transform="translate(280 90)">
-            <circle class="halo" r="34"/><circle class="ring" r="22"/><circle class="dot" r="6"/>
-            <text class="n-num" y="-50" text-anchor="middle">01</text>
-            <text class="n-lab" y="-66" text-anchor="middle">Phenotype</text>
-          </g>
-          <g class="node" data-i="1" tabindex="0" role="button" aria-label="Intervene" transform="translate(470 280)">
-            <circle class="halo" r="34"/><circle class="ring" r="22"/><circle class="dot" r="6"/>
-            <text class="n-num" x="-4" y="-34" text-anchor="middle">02</text>
-            <text class="n-lab" x="0" y="46" text-anchor="middle">Intervene</text>
-          </g>
-          <!-- Audit is a gate on the ring between Intervene and Validate, not a full stage -->
-          <g class="node gate" data-i="2" tabindex="0" role="button" aria-label="Audit gate" transform="translate(414.35 414.35)">
-            <circle class="halo" r="26"/><rect class="ring" x="-11" y="-11" width="22" height="22" rx="3" transform="rotate(45)"/><circle class="dot" r="4"/>
-            <text class="n-num" x="26" y="2" text-anchor="start">GATE</text>
-            <text class="n-lab" x="26" y="22" text-anchor="start">Audit</text>
-          </g>
-          <g class="node" data-i="3" tabindex="0" role="button" aria-label="Validate" transform="translate(280 470)">
-            <circle class="halo" r="34"/><circle class="ring" r="22"/><circle class="dot" r="6"/>
-            <text class="n-num" y="52" text-anchor="middle">03</text>
-            <text class="n-lab" y="76" text-anchor="middle">Validate</text>
-          </g>
-          <g class="node" data-i="4" tabindex="0" role="button" aria-label="Optimize" transform="translate(90 280)">
-            <circle class="halo" r="34"/><circle class="ring" r="22"/><circle class="dot" r="6"/>
-            <text class="n-num" x="4" y="-34" text-anchor="middle">04</text>
-            <text class="n-lab" x="0" y="46" text-anchor="middle">Optimize</text>
-          </g>
-        </svg>
-
-        <div class="stage" id="stage" aria-live="polite">
-          <div class="stage-head">
-            <span class="stage-num" id="stage-num">01</span>
-            <span class="stage-name" id="stage-name">Phenotype</span>
-            <span class="stage-desc" id="stage-desc"></span>
+        <dl class="about-rows">
+          <div>
+            <dt>Now &middot; CUHK</dt>
+            <dd>
+              Ph.D. in Psychiatry, working on <strong>adolescent sleep and mental health</strong>. I built
+              <a href="{{ '/projects/smartsleep/' | relative_url }}">SmartSleep</a> for the 6,000-adolescent RGC Theme-based Research Scheme project
+              <a href="https://www.smartsleep.cuhk.edu.hk/" target="_blank" rel="noopener">智&bull;好瞓 Smart Sleep</a>, developed
+              <a href="{{ '/projects/lemian-wuyou/' | relative_url }}">乐眠无忧</a> for CBT-I&ndash;based adolescent sleep care, and a
+              <a href="{{ '/projects/mi-sleep-trial/' | relative_url }}">wearable-enabled motivational interviewing</a> chatbot now being tested in a
+              school-based randomized trial. I also prototype <a href="{{ '/projects/sleep-ai-agents/' | relative_url }}">AI agents</a> for imagery
+              rehearsal therapy and CBT-I, and <a href="{{ '/projects/ai-evaluation/' | relative_url }}">evaluate their clinical reasoning and safety</a>.
+            </dd>
           </div>
-          <div class="stage-cols">
-            <div><span class="tag tag--hku">Vaccine &middot; HKU, completed</span><p id="stage-hku"></p></div>
-            <div><span class="tag tag--cuhk">Sleep &middot; CUHK, ongoing</span><p id="stage-cuhk"></p></div>
+          <div>
+            <dt>Before &middot; HKU</dt>
+            <dd>
+              At <strong>The University of Hong Kong</strong> (D&sup2;4H) I designed and built multilingual vaccine chatbots (counseling workflow, full-stack engineering, LLM guardrails) and helped evaluate them in randomized trials published in <strong>Nature Medicine</strong>
+              (co-first author; 2,671 parents, HPV vaccination uptake or appointment 7.1% vs 1.8%), <strong>JAMA Network Open</strong>, and
+              <strong>npj Digital Medicine</strong>. I also contributed to a multilingual LLM benchmark in <strong>npj Vaccines</strong>, and am first
+              author of a <a href="{{ '/projects/ai-fact-checking/' | relative_url }}">randomized experiment of an AI fact-checking extension</a>
+              against HPV vaccine misinformation (under review at <em>npj Digital Medicine</em>).
+            </dd>
           </div>
-        </div>
+          <div>
+            <dt>Recognition</dt>
+            <dd>Young Investigator Award, Asian Society of Sleep Medicine (ASSM) Interim Meeting 2026.</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <!-- ───────────── JOURNAL STRIP ───────────── -->
-    <section class="strip container reveal" aria-label="Published in">
-      <span class="strip-k">Published in</span>
-      <ul>
-        <li>Nature Medicine</li>
-        <li>JAMA Network Open</li>
-        <li>npj Digital Medicine</li>
-        <li>npj Vaccines</li>
-        <li>JMIR</li>
-      </ul>
-    </section>
-
-    <!-- ───────────── ABOUT + STATS ───────────── -->
-    <section class="section container" id="about">
-      <div class="section-head reveal"><span class="eyebrow">01 &mdash; About</span></div>
-      <div class="about">
-        <div class="about-text reveal">
-          <p class="big">
-            I follow <a href="{{ '/research/' | relative_url }}">one framework</a> for taking a digital intervention from idea to evidence: sense behavior
-            and risk through digital phenotyping, build theory-grounded and increasingly AI-enabled interventions, audit and validate them in randomized
-            controlled trials, and model adherence and response to optimize the next round.
-          </p>
-          <p>
-            At <strong>CUHK</strong> I apply it to sleep and adolescent mental health. I built
-            <a href="{{ '/projects/1b_smartsleep_app/' | relative_url }}">SmartSleep</a> for the 6,000-adolescent RGC Theme-based Research Scheme project
-            <a href="https://www.smartsleep.cuhk.edu.hk/" target="_blank" rel="noopener">智&bull;好瞓 Smart Sleep</a>, developed
-            <a href="{{ '/projects/1c_lemian_app/' | relative_url }}">乐眠无忧</a> for CBT-I&ndash;based adolescent sleep care, and lead a
-            <a href="{{ '/projects/1d_mi_sleep_trial/' | relative_url }}">wearable-enabled motivational interviewing</a> trial. On the exploratory side I prototype
-            <a href="{{ '/projects/1_sleep_ai_agents/' | relative_url }}">agentic systems</a> and
-            <a href="{{ '/projects/3b_ai_evaluation/' | relative_url }}">evaluate their clinical reasoning and safety</a>.
-          </p>
-          <p>
-            Before that, at <strong>The University of Hong Kong</strong> (D&sup2;4H), I worked on vaccine communication: social listening, multilingual
-            vaccine chatbots validated in randomized trials across Asia, and an in-situ AI fact-checking extension.
-          </p>
-          <p>The disease changes; the loop doesn&rsquo;t.</p>
-        </div>
-
-        <div class="stats reveal">
-          <div class="stat spot"><b data-count="6000" data-suffix="">0</b><span>adolescents in the SmartSleep cohort</span></div>
-          <div class="stat spot"><b data-count="2671" data-suffix="">0</b><span>parents randomized in the <i>Nature Medicine</i> cluster trial</span></div>
-          <div class="stat spot"><b data-count="5" data-suffix="">0</b><span>countries &amp; regions with randomized chatbot trials</span></div>
-          <div class="stat spot"><b data-count="848" data-suffix="">0</b><span>caregivers randomized in the <i>JAMA Network Open</i> trial in Japan</span></div>
-        </div>
+    <!-- ───────────── THE LOOP (static) ───────────── -->
+    <section class="loop container reveal" aria-label="Research framework">
+      <div class="loop-head">
+        <span class="eyebrow">The loop</span>
+        <a class="more" href="{{ '/research/' | relative_url }}">See it in a worked example &rarr;</a>
       </div>
-    </section>
-
-    <!-- ───────────── PUBLICATIONS ───────────── -->
-    <section class="section container" id="publications">
-      <div class="section-head reveal">
-        <span class="eyebrow">02 &mdash; Selected publications</span>
-        <a class="more" href="{{ '/publications/' | relative_url }}">All publications &rarr;</a>
-      </div>
-      <div class="pubs">
-        <a class="pub spot reveal" href="https://doi.org/10.1038/s41591-025-03618-6" target="_blank" rel="noopener">
-          <span class="pub-venue">Nature Medicine <em>2025</em></span>
-          <h3>A vaccine chatbot intervention for parents to improve HPV vaccination uptake among middle school girls: a cluster randomized trial</h3>
-          <p>180 classes, 2,671 parents. Uptake or appointment: 7.1% vs 1.8%.</p>
-          <span class="pub-meta">Hou*, <u>Wu*</u>, Qu* et al. &middot; *equal contribution</span>
-        </a>
-        <a class="pub spot reveal" href="https://doi.org/10.1001/jamanetworkopen.2026.34696" target="_blank" rel="noopener">
-          <span class="pub-venue">JAMA Network Open <em>2026</em></span>
-          <h3>AI Chatbot Use for Human Papillomavirus Vaccine Literacy in Japan: A Randomized Clinical Trial</h3>
-          <p>848 caregivers randomized; higher HPV vaccine literacy than a government leaflet, immediately and at 2 weeks.</p>
-          <span class="pub-meta">Kobayashi, <u>Wu</u>, Tomoi et al.</span>
-        </a>
-        <a class="pub spot reveal" href="https://doi.org/10.1038/s41541-026-01500-1" target="_blank" rel="noopener">
-          <span class="pub-venue">npj Vaccines <em>2026</em></span>
-          <h3>Evaluating large language models on multilingual vaccine knowledge: a benchmark study</h3>
-          <p>A benchmark of LLM factual accuracy on vaccine questions across languages.</p>
-          <span class="pub-meta">Chen, Wass, <u>Wu</u> et al.</span>
-        </a>
-        <a class="pub spot reveal" href="https://doi.org/10.1038/s41746-023-00843-6" target="_blank" rel="noopener">
-          <span class="pub-venue">npj Digital Medicine <em>2023</em></span>
-          <h3>Effectiveness of chatbots on COVID vaccine confidence and acceptance in Thailand, Hong Kong, and Singapore</h3>
-          <p>Randomized trials of multilingual vaccine chatbots across three Asian settings.</p>
-          <span class="pub-meta">Lee, Dabak, Kong et al., incl. <u>Wu</u></span>
-        </a>
-      </div>
+      <ol class="loop-steps">
+        <li><span class="loop-n">01</span><b class="loop-name">Phenotype</b><p>Sense behavior and risk from wearables, diaries, and social media.</p></li>
+        <li><span class="loop-n">02</span><b class="loop-name">Intervene</b><p>Build theory-grounded, increasingly AI-enabled interventions.</p></li>
+        <li class="is-gate"><span class="loop-n">03 &middot; Gate</span><b class="loop-name">Audit</b><p>Check accuracy, clinical reasoning, and safety before AI reaches people.</p></li>
+        <li><span class="loop-n">04</span><b class="loop-name">Validate</b><p>Randomized trials of real-world effectiveness.</p></li>
+        <li><span class="loop-n">05</span><b class="loop-name">Optimize</b><p>Predict adherence and response, and adapt the next round.</p></li>
+      </ol>
     </section>
 
     <!-- ───────────── PROJECTS ───────────── -->
     <section class="section container" id="projects">
       <div class="section-head reveal">
-        <span class="eyebrow">03 &mdash; Projects</span>
-        <a class="more" href="{{ '/projects/' | relative_url }}">Project pages &rarr;</a>
+        <span class="eyebrow">Selected projects</span>
+        <a class="more" href="{{ '/projects/' | relative_url }}">All {{ site.projects.size }} projects &rarr;</a>
       </div>
-      {% include project_cards.html %}
+      {% include project_cards.html featured=true %}
     </section>
 
     <!-- ───────────── NEWS ───────────── -->
     <section class="section container" id="news">
       <div class="section-head reveal">
-        <span class="eyebrow">04 &mdash; News</span>
+        <span class="eyebrow">News</span>
         <a class="more" href="{{ '/news/' | relative_url }}">All news &rarr;</a>
       </div>
       {% include news_timeline.html limit=6 %}

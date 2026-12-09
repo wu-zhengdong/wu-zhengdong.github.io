@@ -2,11 +2,13 @@
 layout: page
 title: Motivational interviewing for adolescent sleep
 description: Wearable-enabled motivational interviewing intervention for adolescent sleep and physical activity, tested in an RCT
-importance: 1
-category: evidence-based interventions
+permalink: /projects/mi-sleep-trial/
+stages: [intervene, validate]
+order: 4
+featured: true
 ---
 
-**CUHK Department of Psychiatry · 2025 – present** · Core loop: intervene → validate
+**CUHK Department of Psychiatry · 2025 – present**
 
 Adolescents with insufficient sleep or low physical activity often enter self-guided digital programs with low readiness for change. We developed and deployed a structured **motivational interviewing (MI)** chatbot intervention grounded in behavior-change counseling principles and real-world wearable feedback.
 

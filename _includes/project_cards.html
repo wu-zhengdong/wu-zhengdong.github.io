@@ -1,24 +1,28 @@
-{%- comment -%} Project card grid with category filter. Used by the home page and the projects page. {%- endcomment -%}
-<div class="filters reveal" role="tablist" aria-label="Filter projects">
+{%- comment -%}
+  Project card grid, in loop order. Used by the home page (include.featured = true, no filters) and the projects page (all, with stage filter).
+  Each project declares `stages` (phenotype, intervene, validate, audit, optimize), `order`, and optionally `featured: true` in its front matter.
+{%- endcomment -%}
+{% assign all_projects = site.projects | sort: "order" %}
+{% if include.featured %}{% assign all_projects = all_projects | where: "featured", true %}{% endif %}
+{% unless include.featured %}
+<div class="filters reveal" role="group" aria-label="Filter projects by stage">
   <button class="filter is-on" data-f="all" type="button">All</button>
-  <button class="filter" data-f="digital phenotyping" type="button">Digital phenotyping</button>
-  <button class="filter" data-f="evidence-based interventions" type="button">Interventions</button>
-  <button class="filter" data-f="exploratory ai and evaluation" type="button">Exploratory AI</button>
+  <button class="filter" data-f="phenotype" type="button">Phenotype</button>
+  <button class="filter" data-f="intervene" type="button">Intervene</button>
+  <button class="filter" data-f="audit" type="button">Audit</button>
+  <button class="filter" data-f="validate" type="button">Validate</button>
+  <button class="filter" data-f="optimize" type="button">Optimize</button>
 </div>
+{% endunless %}
 <div class="projects">
-  {% assign cats = "digital phenotyping|evidence-based interventions|exploratory ai and evaluation" | split: "|" %}
-  {% for cat in cats %}
-    {% assign group = site.projects | where: "category", cat | sort: "importance" %}
-    {% for p in group %}
-    <a class="proj spot" href="{{ p.url | relative_url }}" data-cat="{{ cat }}">
-      <div class="proj-top">
-        <span class="proj-cat">{{ cat }}</span>
-        {% if p.img %}<img src="{{ p.img | relative_url }}" alt="" width="40" height="40" loading="lazy">{% endif %}
-      </div>
-      <h3>{{ p.title }}</h3>
-      <p>{{ p.description }}</p>
-      <span class="proj-go" aria-hidden="true">&rarr;</span>
-    </a>
-    {% endfor %}
+  {% for p in all_projects %}
+  <a class="proj spot" href="{{ p.url | relative_url }}" data-stages="{{ p.stages | join: ' ' }}">
+    <div class="proj-top">
+      {% for st in p.stages %}<span class="proj-cat{% if st == 'audit' %} is-gate{% endif %}">{{ st }}</span>{% endfor %}
+    </div>
+    <h3>{{ p.title }}</h3>
+    <p>{{ p.description }}</p>
+    <span class="proj-go" aria-hidden="true">&rarr;</span>
+  </a>
   {% endfor %}
 </div>

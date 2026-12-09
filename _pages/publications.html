@@ -2,7 +2,7 @@
 layout: page
 permalink: /publications/
 title: publications
-description: "Selected publications. * denotes equal contributions."
+description: "Peer-reviewed papers first, then preprints and work under review. * denotes equal contributions."
 nav: true
 nav_order: 2
 ---
@@ -11,12 +11,14 @@ nav_order: 2
 
 <p class="pub-note">For a full list, see <a href="https://scholar.google.com/citations?user=pLVxbrEAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
 
-<!-- Bibsearch Feature -->
-
-{% include bib_search.liquid %}
-
 <div class="publications">
 
-{% bibliography %}
+<h3 class="pub-group">Peer-reviewed</h3>
+
+{% bibliography --query @*[status=published] %}
+
+<h3 class="pub-group">Preprints and under review</h3>
+
+{% bibliography --query @*[status=preprint] %}
 
 </div>

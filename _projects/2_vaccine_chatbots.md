@@ -2,12 +2,14 @@
 layout: page
 title: Vaccine communication chatbots
 description: Multilingual chatbots for HPV and COVID-19 vaccine confidence, validated in randomized trials across Asia
-importance: 3
-category: evidence-based interventions
 related_publications: true
+permalink: /projects/vaccine-chatbots/
+stages: [intervene, validate]
+order: 3
+featured: true
 ---
 
-**HKU School of Public Health & D²4H · 2022 – 2025** · Core loop: intervene → validate → optimize
+**HKU School of Public Health & D²4H · 2022 – 2025**
 
 I developed multilingual vaccine communication chatbots — spanning counseling workflow design, frontend and backend engineering, LLM guardrails, and cloud deployment — and evaluated their real-world effectiveness in randomized controlled trials across Asia.
 

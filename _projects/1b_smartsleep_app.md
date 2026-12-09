@@ -3,13 +3,15 @@ layout: page
 title: SmartSleep (智•好瞓)
 description: Participant app and wearable phenotyping for a 6,000-adolescent CUHK cohort on sleep and mental health
 img: assets/img/apps/smartsleep.png
-importance: 1
-category: digital phenotyping
+permalink: /projects/smartsleep/
+stages: [phenotype]
+order: 1
+featured: true
 ---
 
 <img src="{{ '/assets/img/apps/smartsleep.png' | relative_url }}" alt="SmartSleep app icon" width="96" height="96" style="float: right; margin: 0 0 1rem 1rem; border-radius: 22%;">
 
-**CUHK Department of Psychiatry, Li Chiu Kong Family Sleep Assessment Unit · 2026** · Core loop: phenotype
+**CUHK Department of Psychiatry, Li Chiu Kong Family Sleep Assessment Unit · 2026**
 
 [App Store](https://apps.apple.com/hk/app/smartsleep/id6761357920?l=en-GB) · [Google Play](https://play.google.com/store/apps/details?id=com.cuhk.smartsleep&hl=en) · [Project website](https://www.smartsleep.cuhk.edu.hk/)
 

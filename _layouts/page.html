@@ -11,7 +11,7 @@ layout: shell
 <main class="page container" id="top">
   <header class="page-head">
     {% if page.collection == 'projects' %}<a class="crumb" href="{{ '/projects/' | relative_url }}">&larr; Projects</a>{% endif %}
-    <span class="eyebrow">{% if page.collection == 'projects' %}{{ page.category }}{% else %}Zhengdong Wu{% endif %}</span>
+    {% if page.collection == 'projects' %}<span class="eyebrow">{{ page.stages | join: ' · ' }}</span>{% endif %}
     <h1 class="page-title">{% if page.collection == 'projects' %}{{ page.title }}{% else %}{{ page.title | capitalize }}{% endif %}</h1>
     {% if page.description %}<p class="page-desc">{{ page.description }}</p>{% endif %}
   </header>

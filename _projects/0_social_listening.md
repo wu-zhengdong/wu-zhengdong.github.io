@@ -2,12 +2,13 @@
 layout: page
 title: Social listening for vaccines and health AI
 description: Mapping global public perspectives on mRNA vaccines and health AI from social media
-importance: 2
-category: digital phenotyping
 related_publications: true
+permalink: /projects/social-listening/
+stages: [phenotype]
+order: 2
 ---
 
-**HKU School of Public Health & D²4H** · Core loop: phenotype
+**HKU School of Public Health & D²4H**
 
 Population-scale sensing from social media: characterizing what the public says and feels about vaccines and AI in health, which directly informed the evidence-based vaccine communication chatbots and in-situ fact-checking tools we went on to build and test.
 

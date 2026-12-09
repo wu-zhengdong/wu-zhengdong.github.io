@@ -2,12 +2,14 @@
 layout: page
 title: Adherence, remission, and clinical prediction
 description: Predicting adherence and remission in self-help digital CBT-I, alongside interpretable hospital risk models
-importance: 4
-category: evidence-based interventions
 related_publications: true
+permalink: /projects/clinical-prediction/
+stages: [optimize]
+order: 9
+featured: true
 ---
 
-**CUHK Department of Psychiatry (2025 – present) & Guangzhou Aid Cloud (2020 – 2021)** · Core loop: optimize
+**CUHK Department of Psychiatry (2025 – present) & Guangzhou Aid Cloud (2020 – 2021)**
 
 Understanding **who drops out, who adheres, and who achieves clinical remission** is essential for closing the loop in evidence-based digital health interventions — and for identifying where adaptive support is needed.
 

@@ -79,7 +79,7 @@
   filters.forEach(function (b) {
     b.addEventListener("click", function () {
       filters.forEach(function (x) { x.classList.toggle("is-on", x === b); });
-      projs.forEach(function (p) { p.classList.toggle("is-hidden", b.dataset.f !== "all" && p.dataset.cat !== b.dataset.f); });
+      projs.forEach(function (p) { p.classList.toggle("is-hidden", b.dataset.f !== "all" && (" " + p.dataset.stages + " ").indexOf(" " + b.dataset.f + " ") < 0); });
     });
   });
 
