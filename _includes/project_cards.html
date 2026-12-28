@@ -1,28 +1,36 @@
-{%- comment -%}
-  Project card grid, in loop order. Used by the home page (include.featured = true, no filters) and the projects page (all, with stage filter).
-  Each project declares `stages` (phenotype, intervene, validate, audit, optimize), `order`, and optionally `featured: true` in its front matter.
-{%- endcomment -%}
-{% assign all_projects = site.projects | sort: "order" %}
-{% if include.featured %}{% assign all_projects = all_projects | where: "featured", true %}{% endif %}
-{% unless include.featured %}
-<div class="filters reveal" role="group" aria-label="Filter projects by stage">
-  <button class="filter is-on" data-f="all" type="button">All</button>
-  <button class="filter" data-f="phenotype" type="button">Phenotype</button>
-  <button class="filter" data-f="intervene" type="button">Intervene</button>
-  <button class="filter" data-f="audit" type="button">Audit</button>
-  <button class="filter" data-f="validate" type="button">Validate</button>
-  <button class="filter" data-f="optimize" type="button">Optimize</button>
-</div>
-{% endunless %}
-<div class="projects">
-  {% for p in all_projects %}
-  <a class="proj spot" href="{{ p.url | relative_url }}" data-stages="{{ p.stages | join: ' ' }}">
-    <div class="proj-top">
-      {% for st in p.stages %}<span class="proj-cat{% if st == 'audit' %} is-gate{% endif %}">{{ st }}</span>{% endfor %}
-    </div>
-    <h3>{{ p.title }}</h3>
-    <p>{{ p.description }}</p>
-    <span class="proj-go" aria-hidden="true">&rarr;</span>
+<div class="theme-cards">
+  {% for theme in site.data.research_themes %}
+  <a class="theme-card" href="{{ '/research/' | relative_url }}#{{ theme.id }}">
+    <span class="theme-number" aria-hidden="true">0{{ forloop.index }}</span>
+    <svg class="study-art" viewBox="0 0 320 112" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      {% case theme.art %}
+      {% when 'dialogue' %}
+        <path d="M63 18h131a13 13 0 0 1 13 13v25a13 13 0 0 1-13 13h-101l-22 15V69h-8a13 13 0 0 1-13-13V31a13 13 0 0 1 13-13Z"/>
+        <path d="M68 44h20q4 0 6-8t6 0t7 8t7-15t7 14t7 13t7-12t8-3t7 3h38"/>
+        <path class="art-focus" d="M179 56h72a12 12 0 0 1 12 12v11a12 12 0 0 1-12 12h-7v11l-17-11h-48a12 12 0 0 1-12-12V68a12 12 0 0 1 12-12Z"/>
+        <path class="art-dots" d="M200 74h.1m14 0h.1m14 0h.1"/>
+      {% when 'rhythm' %}
+        {% for i in (0..8) %}
+        <path transform="translate({{ i | times: 3 }} {{ i | times: 5 }})" d="M23 51C56 51 62 49 76 31S105 2 124 27 154 43 172 36 192 1 212 20 240 51 273 51" {% if i == 5 %}stroke="var(--warm)" stroke-width="2.5"{% endif %}/>
+        {% endfor %}
+      {% when 'evaluation' %}
+        <g stroke-linecap="round" stroke-linejoin="round">
+          {% for i in (0..2) %}
+          <g transform="translate(0 {{ i | times: 27 }})">
+            <rect x="78" y="18" width="18" height="18" rx="4"/>
+            <path d="M83 26l5 5 13-16" stroke="var(--warm)" stroke-width="2"/>
+            <path d="M111 24h77m-77 7h51"/>
+          </g>
+          {% endfor %}
+          <circle cx="202" cy="49" r="32" fill="var(--surface)" fill-opacity=".85"/>
+          <path d="M225 72l26 26" stroke-width="4"/>
+          <path d="M182 49h9l5-10 9 20 5-10h11" stroke="var(--warm)" stroke-width="2"/>
+        </g>
+      {% endcase %}
+    </svg>
+    <h3>{{ theme.title }}</h3>
+    <p>{{ theme.question }}</p>
+    <span class="theme-go" aria-hidden="true">→</span>
   </a>
   {% endfor %}
 </div>

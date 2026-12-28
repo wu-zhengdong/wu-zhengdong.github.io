@@ -3,9 +3,11 @@ layout: page
 title: Motivational interviewing for adolescent sleep
 description: Wearable-enabled motivational interviewing intervention for adolescent sleep and physical activity, tested in an RCT
 permalink: /projects/mi-sleep-trial/
-stages: [intervene, validate]
+stages: [development, trials]
+research_theme: behaviour-change
+theme_order: 1
+theme_label: Motivational interviewing for adolescent sleep
 order: 4
-featured: true
 ---
 
 **CUHK Department of Psychiatry · 2025 – present**

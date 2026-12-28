@@ -4,7 +4,10 @@ title: In-situ AI fact-checking against misinformation
 description: A browser extension intervening against HPV vaccine misinformation during everyday browsing, tested in a randomized experiment
 related_publications: true
 permalink: /projects/ai-fact-checking/
-stages: [intervene, validate]
+stages: [development, trials]
+research_theme: behaviour-change
+theme_order: 3
+theme_label: AI fact-checking for HPV vaccine information
 order: 7
 ---
 

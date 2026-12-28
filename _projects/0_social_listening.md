@@ -4,7 +4,11 @@ title: Social listening for vaccines and health AI
 description: Mapping global public perspectives on mRNA vaccines and health AI from social media
 related_publications: true
 permalink: /projects/social-listening/
-stages: [phenotype]
+stages: [development]
+research_theme: behaviour-change
+theme_order: 6
+supporting: true
+theme_label: Public perspectives on vaccines and health AI
 order: 2
 ---
 

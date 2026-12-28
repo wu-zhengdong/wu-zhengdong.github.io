@@ -4,9 +4,11 @@ title: Adherence, remission, and clinical prediction
 description: Predicting adherence and remission in self-help digital CBT-I, alongside interpretable hospital risk models
 related_publications: true
 permalink: /projects/clinical-prediction/
-stages: [optimize]
+stages: [optimisation]
+research_theme: adaptive-interventions
+theme_order: 2
+theme_label: Predicting adherence and remission in digital CBT-I
 order: 9
-featured: true
 ---
 
 **CUHK Department of Psychiatry (2025 – present) & Guangzhou Aid Cloud (2020 – 2021)**

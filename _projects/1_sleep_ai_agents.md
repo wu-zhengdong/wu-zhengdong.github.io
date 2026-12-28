@@ -3,9 +3,11 @@ layout: page
 title: Agentic psychotherapy for sleep
 description: Exploratory multi-agent systems delivering imagery rehearsal therapy (IRT) and CBT-I
 permalink: /projects/sleep-ai-agents/
-stages: [intervene]
+stages: [development]
+research_theme: behaviour-change
+theme_order: 4
+theme_label: AI agents for psychological sleep interventions
 order: 5
-featured: true
 ---
 
 **CUHK Department of Psychiatry · 2025 – present**

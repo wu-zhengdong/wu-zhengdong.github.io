@@ -1,0 +1,26 @@
+{%- comment -%} One row of the home page paper list. Rendered by jekyll-scholar, not used as a page layout. {%- endcomment -%}
+{%- assign total = entry.author_array | size -%}
+{%- assign cofirst = false -%}
+<a href="https://doi.org/{{ entry.doi }}" target="_blank" rel="noopener">
+  <span>{{ entry.journal }} <small>{{ entry.year }}</small></span>
+  <div class="paper-main">
+    <strong>{{ entry.title }}</strong>
+    <span class="paper-authors">
+      {%- assign gap = false -%}
+      {%- for a in entry.author_array -%}
+        {%- assign last = a.last | remove: '*' -%}
+        {%- assign me = false -%}
+        {%- if last == site.last_name and a.first == site.first_name -%}{%- assign me = true -%}{%- if a.last contains '*' -%}{%- assign cofirst = true -%}{%- endif -%}{%- endif -%}
+        {%- if total <= 9 or forloop.index <= 3 or forloop.last or me -%}
+          {%- unless forloop.first %}, {% endunless -%}
+          {%- if gap -%}…, {% assign gap = false -%}{%- endif -%}
+          {%- if me -%}<b>{{ a.first }} {{ a.last }}</b>{%- else -%}{{ a.first }} {{ a.last }}{%- endif -%}
+        {%- else -%}
+          {%- assign gap = true -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if cofirst %} <span class="paper-role">* Co-first author</span>{% endif -%}
+    </span>
+  </div>
+  <span aria-hidden="true">↗</span>
+</a>

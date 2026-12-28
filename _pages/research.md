@@ -2,25 +2,59 @@
 layout: page
 title: research
 permalink: /research/
-description: Digital health interventions end to end, from everyday phenotyping to randomized trials.
+description: AI-enabled digital health interventions for behaviour change and mental health, from development and evaluation to personalisation.
 nav: true
 nav_order: 1
+research_cycle: true
 ---
 
-I follow one loop: **phenotype, intervene, audit, validate, optimize.** I have run it in two settings, vaccine communication (HKU, completed) and adolescent sleep and mental health (CUHK, ongoing). **Audit is a gate:** AI-enabled interventions are checked for accuracy, clinical reasoning, and safety before they enter a trial.
+<section class="study" aria-labelledby="example-title">
+  <div class="study-head">
+    <h2 id="example-title">Case study · Adolescent sleep</h2>
+    <div class="stage-controls" hidden>
+      <button type="button" aria-label="Previous stage">←</button>
+      <span class="progress"></span>
+      <button type="button" aria-label="Next stage">→</button>
+    </div>
+  </div>
+  <ol aria-live="polite">
+    {% for stage in site.data.stages %}
+    <li id="{{ stage.id }}" tabindex="-1">
+      <h3>{{ stage.question }}</h3>
+      <div>
+        <p>{{ stage.example }}</p>
+        {% if stage.project %}<a href="{{ stage.project | relative_url }}">{{ stage.link }} →</a>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
 
-{% include research_cycle.html %}
-
-## Research agenda
-
-**1. How should AI agents be evaluated before they reach patients?** Building an audit-to-trial pathway: benchmarks, then clinical-reasoning and safety review, then pilot, then randomized trial.
-
-**2. Can everyday sensing make interventions adaptive?** Using wearable and diary signals to tailor coaching to a person's readiness for change, and testing that against fixed programs.
-
-**3. Who benefits, and who drops out?** Predicting adherence and response to target adaptive support and inform optimization trials.
-
-These questions are not specific to one disease. Sleep and vaccine communication are where I test them.
-
-## Interests
-
-Digital phenotyping with wearables and smartphone diaries; LLM chatbots and role-structured agents for behavior change and psychotherapy; benchmarks, clinical reasoning, and safety evaluation of health AI; engagement, adherence, and response prediction. Applications: adolescent sleep and mental health (CBT-I, motivational interviewing, imagery rehearsal therapy) and vaccine confidence.
+<section class="research-themes" id="themes" aria-labelledby="themes-title">
+  <h2 id="themes-title">Research themes</h2>
+  {% for theme in site.data.research_themes %}
+  {% assign projects = site.projects | where: 'research_theme', theme.id | sort: 'theme_order' %}
+  <section class="theme-row" id="{{ theme.id }}" aria-labelledby="{{ theme.id }}-title">
+    <div>
+      <span class="theme-number" aria-hidden="true">0{{ forloop.index }}</span>
+      <h3 id="{{ theme.id }}-title">{{ theme.title }}</h3>
+      <p>{{ theme.description }}</p>
+    </div>
+    <ul class="theme-links">
+      {% for project in projects %}
+      {% if project.theme_links %}
+      {% for link in project.theme_links %}
+      <li><a href="{{ project.url | relative_url }}#{{ link.id }}">{{ link.label }}</a></li>
+      {% endfor %}
+      {% elsif project.supporting != true %}
+      <li><a href="{{ project.url | relative_url }}">{{ project.theme_label }}</a></li>
+      {% endif %}
+      {% endfor %}
+      {% assign supporting = projects | where: 'supporting', true %}
+      {% if supporting.size > 0 %}
+      <li class="supporting">Related work · {% for project in supporting %}<a href="{{ project.url | relative_url }}">{{ project.theme_label }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</li>
+      {% endif %}
+    </ul>
+  </section>
+  {% endfor %}
+</section>

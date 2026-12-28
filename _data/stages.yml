@@ -1,0 +1,42 @@
+- id: development
+  label: Development
+  title: Intervention development
+  focus: Digital phenotyping and behavioural theory
+  question: What makes it hard for adolescents to get enough sleep?
+  example: Wearable data and sleep diaries can reveal how bedtime shifts between school nights and weekends. A chatbot can use these patterns to help teenagers set their own sleep goals.
+  project: /projects/smartsleep/
+  link: SmartSleep
+
+- id: evaluation
+  label: AI evaluation
+  title: AI intervention evaluation
+  focus: Clinical reasoning, intervention fidelity and safety
+  question: Does the chatbot follow the principles of motivational interviewing?
+  example: When a teenager hesitates to change their bedtime, does the chatbot explore their concerns or give unsolicited advice? Experts review conversations for fidelity to motivational interviewing and safe responses to distress.
+  project: /projects/ai-evaluation/
+  link: Evaluating AI for health
+
+- id: pilot
+  label: Pilot studies
+  title: Pilot and feasibility studies
+  focus: Usability, acceptability and engagement
+  question: Can students use the intervention during a normal school week?
+  example: A pilot can reveal whether students are comfortable sharing their routines, where the conversation stalls and whether a session fits into a class period.
+
+- id: trials
+  label: Randomised trials
+  title: Randomised controlled trials
+  focus: Behavioural and clinical effectiveness
+  question: Do students actually sleep longer on school nights?
+  example: A school-based trial can compare changes in sleep duration between students offered the chatbot and those receiving sleep education. Follow-up assessments show whether the changes last.
+  project: /projects/mi-sleep-trial/
+  link: Motivational interviewing for adolescent sleep
+
+- id: optimisation
+  label: Optimisation
+  title: Intervention optimisation
+  focus: Predicting response and tailoring support
+  question: When might a teenager need a different kind of support?
+  example: If a teenager repeatedly misses a bedtime goal, the next version of the chatbot could help them revise the goal or change the timing of a check-in. A follow-up trial could compare these two approaches.
+  project: /projects/clinical-prediction/
+  link: Related study on adherence and remission

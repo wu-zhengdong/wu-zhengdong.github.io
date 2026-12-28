@@ -1,0 +1,17 @@
+- id: behaviour-change
+  title: AI-enabled behavioural interventions
+  art: dialogue
+  question: How can AI help people change their health behaviours?
+  description: I develop and test conversational tools that help people set sleep goals, assess health information and make decisions about vaccination.
+
+- id: ai-evaluation
+  title: Evaluation of AI for health
+  art: evaluation
+  question: How can we tell whether AI delivers safe, accurate and evidence-based care?
+  description: I study how well AI tools follow therapeutic principles, reason through clinical cases and provide accurate health information across languages.
+
+- id: adaptive-interventions
+  title: Personalised and adaptive interventions
+  art: rhythm
+  question: How can we offer the right support to the right person at the right time?
+  description: I study daily routines using wearables and diaries, and use early engagement data to predict adherence and remission in digital insomnia treatment. A next step is to test whether timely, personalised support helps people stay engaged.

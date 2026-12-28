@@ -4,7 +4,11 @@ title: Lemian Wuyou (乐眠无忧)
 description: CBT-I–based digital sleep intervention app for adolescents in mainland China
 img: assets/img/apps/lemian.png
 permalink: /projects/lemian-wuyou/
-stages: [intervene]
+stages: [development]
+research_theme: behaviour-change
+theme_order: 5
+supporting: true
+theme_label: Digital CBT for adolescent insomnia
 order: 6
 ---
 

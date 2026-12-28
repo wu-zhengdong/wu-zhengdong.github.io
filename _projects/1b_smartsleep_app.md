@@ -4,9 +4,11 @@ title: SmartSleep (智•好瞓)
 description: Participant app and wearable phenotyping for a 6,000-adolescent CUHK cohort on sleep and mental health
 img: assets/img/apps/smartsleep.png
 permalink: /projects/smartsleep/
-stages: [phenotype]
+stages: [development]
+research_theme: adaptive-interventions
+theme_order: 1
+theme_label: SmartSleep · Wearables and sleep diaries
 order: 1
-featured: true
 ---
 
 <img src="{{ '/assets/img/apps/smartsleep.png' | relative_url }}" alt="SmartSleep app icon" width="96" height="96" style="float: right; margin: 0 0 1rem 1rem; border-radius: 22%;">

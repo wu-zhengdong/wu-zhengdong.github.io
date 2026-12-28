@@ -9,13 +9,20 @@ layout: shell
   <meta http-equiv="refresh" content="3; url={{ redirect }}">
 {% endif %}
 <main class="page container" id="top">
+  {% if page.research_cycle %}
+    {% include research_cycle.html %}
+  {% else %}
   <header class="page-head">
-    {% if page.collection == 'projects' %}<a class="crumb" href="{{ '/projects/' | relative_url }}">&larr; Projects</a>{% endif %}
-    {% if page.collection == 'projects' %}<span class="eyebrow">{{ page.stages | join: ' · ' }}</span>{% endif %}
+    {% if page.collection == 'projects' %}
+      {% assign theme = site.data.research_themes | where: 'id', page.research_theme | first %}
+      <a class="crumb" href="{{ '/research/' | relative_url }}#{{ theme.id | default: 'themes' }}">&larr; {{ theme.title | default: 'Research themes' }}</a>
+    {% endif %}
+    {% if page.collection == 'projects' %}<span class="eyebrow">{% for stage in site.data.stages %}{% if page.stages contains stage.id %}<span class="proj-cat">{{ stage.label }}</span>{% endif %}{% endfor %}</span>{% endif %}
     <h1 class="page-title">{% if page.collection == 'projects' %}{{ page.title }}{% else %}{{ page.title | capitalize }}{% endif %}</h1>
-    {% if page.description %}<p class="page-desc">{{ page.description }}</p>{% endif %}
+    {% if page.description and page.hide_description != true %}<p class="page-desc">{{ page.description }}</p>{% endif %}
   </header>
 
+  {% endif %}
   <article class="prose">
     {{ content }}
   </article>

@@ -5,104 +5,53 @@ permalink: /
 nav: false
 ---
 <main id="top">
-    <!-- ───────────── HERO / ABOUT ───────────── -->
-    <section class="hero container" id="about">
-      <a class="chip" href="https://www.psy.cuhk.edu.hk/" target="_blank" rel="noopener">
-        <img src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Zhengdong Wu" width="40" height="40">
-        <span>Ph.D. student · Psychiatry · CUHK</span>
-      </a>
-      <h1 class="headline" aria-label="From AI prototype to clinical trial.">
-        <span class="w" style="--i:0">From</span>
-        <span class="w" style="--i:1">AI</span>
-        <span class="w" style="--i:2">prototype</span>
-        <span class="w" style="--i:3">to</span>
-        <span class="w grad" style="--i:4">clinical</span>
-        <span class="w grad" style="--i:5">trial.</span>
-      </h1>
-      <div class="about-prose">
-        <p class="lead">
-          I'm <strong>Zhengdong Wu</strong>. I build and test <strong>digital health interventions end to end</strong>: sensing behavior with wearables and
-          apps, delivering AI-enabled care, and showing it works in randomized trials.
-        </p>
-        <div class="cta">
-          <a class="btn btn--primary" href="{{ '/publications/' | relative_url }}">Publications <span aria-hidden="true">&rarr;</span></a>
-          <a class="btn" href="{{ '/research/' | relative_url }}">Research</a>
-          <a class="btn btn--ghost" href="mailto:{{ site.data.socials.email }}">Email</a>
-        </div>
-        <dl class="about-rows">
-          <div>
-            <dt>Now &middot; CUHK</dt>
-            <dd>
-              Ph.D. in Psychiatry, working on <strong>adolescent sleep and mental health</strong>. I built
-              <a href="{{ '/projects/smartsleep/' | relative_url }}">SmartSleep</a> for the 6,000-adolescent RGC Theme-based Research Scheme project
-              <a href="https://www.smartsleep.cuhk.edu.hk/" target="_blank" rel="noopener">智&bull;好瞓 Smart Sleep</a>, developed
-              <a href="{{ '/projects/lemian-wuyou/' | relative_url }}">乐眠无忧</a> for CBT-I&ndash;based adolescent sleep care, and a
-              <a href="{{ '/projects/mi-sleep-trial/' | relative_url }}">wearable-enabled motivational interviewing</a> chatbot now being tested in a
-              school-based randomized trial. I also prototype <a href="{{ '/projects/sleep-ai-agents/' | relative_url }}">AI agents</a> for imagery
-              rehearsal therapy and CBT-I, and <a href="{{ '/projects/ai-evaluation/' | relative_url }}">evaluate their clinical reasoning and safety</a>.
-            </dd>
-          </div>
-          <div>
-            <dt>Before &middot; HKU</dt>
-            <dd>
-              At <strong>The University of Hong Kong</strong> (D&sup2;4H) I designed and built multilingual vaccine chatbots (counseling workflow, full-stack engineering, LLM guardrails) and helped evaluate them in randomized trials published in <strong>Nature Medicine</strong>
-              (co-first author; 2,671 parents, HPV vaccination uptake or appointment 7.1% vs 1.8%), <strong>JAMA Network Open</strong>, and
-              <strong>npj Digital Medicine</strong>. I also contributed to a multilingual LLM benchmark in <strong>npj Vaccines</strong>, and am first
-              author of a <a href="{{ '/projects/ai-fact-checking/' | relative_url }}">randomized experiment of an AI fact-checking extension</a>
-              against HPV vaccine misinformation (under review at <em>npj Digital Medicine</em>).
-            </dd>
-          </div>
-          <div>
-            <dt>Recognition</dt>
-            <dd>Young Investigator Award, Asian Society of Sleep Medicine (ASSM) Interim Meeting 2026.</dd>
-          </div>
-        </dl>
+  <section class="hero container" id="about" aria-label="About">
+    <img class="portrait" src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="" width="800" height="1000">
+    <a class="byline" href="https://www.psy.cuhk.edu.hk/" target="_blank" rel="noopener">
+      <strong>PhD student in Psychiatry</strong> <span>The Chinese University of Hong Kong</span>
+    </a>
+    <div class="intro">
+      <p class="lead">I develop and test <em>AI-enabled digital health interventions</em> for behaviour change and mental health.</p>
+      <p>My research asks when, and for whom, digital interventions improve health. With training across computer science, public health and psychiatry, I work from building the technology to evaluating it in randomised trials. I have developed multilingual vaccine chatbots and helped test them in mainland China, Hong Kong, Japan, Singapore and Thailand. At CUHK, I now focus on adolescent sleep and mental health, using wearable data to personalise support. My work has appeared in <em>Nature Medicine</em>, <em>JAMA Network Open</em> and <em>npj Digital Medicine</em>.</p>
+      <div class="profile-links" id="contact">
+        <a href="mailto:{{ site.data.socials.email }}">Email ↗</a>
+        <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://orcid.org/{{ site.data.socials.orcid_id }}" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://github.com/{{ site.data.socials.github_username }}" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
-    </section>
+      <ul class="highlights" role="list" aria-label="Highlights">
+        <li>
+          <a href="https://doi.org/10.1038/s41591-025-03618-6" target="_blank" rel="noopener">Nature Medicine</a>
+          <p>Co-first author of a cluster randomised trial with 2,671 parents in China. Within two weeks, 7.1% of daughters in the chatbot group had received or booked an HPV vaccination, compared with 1.8% under usual care.</p>
+        </li>
+        <li>
+          <a href="{{ '/projects/smartsleep/' | relative_url }}">SmartSleep</a>
+          <p>Developer of the participant app for a CUHK study of sleep and mental health in 6,000 adolescents across 63 Hong Kong secondary schools.</p>
+        </li>
+        <li>
+          <a href="{{ '/news/' | relative_url }}">Young Investigator Award</a>
+          <p>Asian Society of Sleep Medicine Interim Meeting, 2026.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-    <!-- ───────────── THE LOOP (static) ───────────── -->
-    <section class="loop container reveal" aria-label="Research framework">
-      <div class="loop-head">
-        <span class="eyebrow">The loop</span>
-        <a class="more" href="{{ '/research/' | relative_url }}">See it in a worked example &rarr;</a>
-      </div>
-      <ol class="loop-steps">
-        <li><span class="loop-n">01</span><b class="loop-name">Phenotype</b><p>Sense behavior and risk from wearables, diaries, and social media.</p></li>
-        <li><span class="loop-n">02</span><b class="loop-name">Intervene</b><p>Build theory-grounded, increasingly AI-enabled interventions.</p></li>
-        <li class="is-gate"><span class="loop-n">03 &middot; Gate</span><b class="loop-name">Audit</b><p>Check accuracy, clinical reasoning, and safety before AI reaches people.</p></li>
-        <li><span class="loop-n">04</span><b class="loop-name">Validate</b><p>Randomized trials of real-world effectiveness.</p></li>
-        <li><span class="loop-n">05</span><b class="loop-name">Optimize</b><p>Predict adherence and response, and adapt the next round.</p></li>
-      </ol>
-    </section>
+  <section class="section container" id="themes">
+    <div class="section-head">
+      <h2>Research themes</h2>
+      <a class="more" href="{{ '/research/' | relative_url }}">Explore research →</a>
+    </div>
+    {% include project_cards.html %}
+  </section>
 
-    <!-- ───────────── PROJECTS ───────────── -->
-    <section class="section container" id="projects">
-      <div class="section-head reveal">
-        <span class="eyebrow">Selected projects</span>
-        <a class="more" href="{{ '/projects/' | relative_url }}">All {{ site.projects.size }} projects &rarr;</a>
-      </div>
-      {% include project_cards.html featured=true %}
-    </section>
-
-    <!-- ───────────── NEWS ───────────── -->
-    <section class="section container" id="news">
-      <div class="section-head reveal">
-        <span class="eyebrow">News</span>
-        <a class="more" href="{{ '/news/' | relative_url }}">All news &rarr;</a>
-      </div>
-      {% include news_timeline.html limit=6 %}
-    </section>
-
-    <!-- ───────────── CONTACT ───────────── -->
-    <section class="section container contact reveal" id="contact">
-      <h2>Let&rsquo;s build the <span class="grad">evidence</span> together.</h2>
-      <p>Open to conversations on AI-enabled digital health interventions, digital phenotyping, and trial design.</p>
-      <div class="links">
-        <a class="btn btn--primary" href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>
-        <a class="btn" href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}" target="_blank" rel="noopener">Google Scholar</a>
-        <a class="btn" href="https://orcid.org/{{ site.data.socials.orcid_id }}" target="_blank" rel="noopener">ORCID</a>
-        <a class="btn" href="https://github.com/{{ site.data.socials.github_username }}" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </section>
-  </main>
+  <section class="section container" id="selected-papers">
+    <div class="section-head">
+      <h2>Selected publications</h2>
+      <a class="more" href="{{ '/publications/' | relative_url }}" aria-label="View all publications">View all →</a>
+    </div>
+    <div class="paper-list">
+      {% bibliography --query @*[selected=true] --group_by none --template paper_row %}
+    </div>
+  </section>
+</main>
