@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our [_Nature Medicine_](https://doi.org/10.1038/s41591-025-03618-6) paper on a vaccine chatbot for parents received the **Faculty Outstanding Research Output Award** 2026 from the LKS Faculty of Medicine, The University of Hong Kong.
+Honoured to receive the 2026 **Faculty Outstanding Research Output Award** from the Li Ka Shing Faculty of Medicine, The University of Hong Kong, for our [_Nature Medicine_](https://doi.org/10.1038/s41591-025-03618-6) paper on a vaccine chatbot to improve HPV vaccination uptake!
